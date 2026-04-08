@@ -1,0 +1,220 @@
+{
+  "name": "code-llm-provider",
+  "displayName": "Code LLM Provider",
+  "description": "Add OpenAI-compatible LLM providers to VS Code's Language Models API",
+  "version": "0.0.1",
+  "publisher": "your-publisher-name",
+  "icon": "resources/icon.png",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "extensionDependencies": [
+    "github.copilot-chat"
+  ],
+  "enabledApiProposals": [
+    "chatProvider",
+    "languageModelThinkingPart",
+    "languageModelSystem",
+    "languageModelCapabilities"
+  ],
+  "categories": [
+    "Programming Languages",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "llm",
+    "openai",
+    "language model",
+    "ai",
+    "provider"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "code-llm-provider",
+        "displayName": "Custom LLM Providers",
+        "icon": "resources/icon.png"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "codeLLMProviderContainer",
+          "title": "Code LLM Provider",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "codeLLMProvider.addProvider",
+        "title": "Add LLM Provider",
+        "category": "Code LLM Provider"
+      },
+      {
+        "command": "codeLLMProvider.editProvider",
+        "title": "Edit LLM Provider",
+        "category": "Code LLM Provider"
+      },
+      {
+        "command": "codeLLMProvider.deleteProvider",
+        "title": "Delete LLM Provider",
+        "category": "Code LLM Provider"
+      },
+      {
+        "command": "codeLLMProvider.refreshProviders",
+        "title": "Refresh LLM Providers",
+        "category": "Code LLM Provider"
+      },
+      {
+        "command": "codeLLMProvider.testProvider",
+        "title": "Test LLM Provider Connection",
+        "category": "Code LLM Provider"
+      }
+    ],
+    "views": {
+      "codeLLMProviderContainer": [
+        {
+          "id": "codeLLMProvider.providersView",
+          "name": "LLM Providers",
+          "type": "webview",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "codeLLMProvider.addProvider",
+          "when": "view == codeLLMProvider.providersView",
+          "group": "navigation"
+        },
+        {
+          "command": "codeLLMProvider.refreshProviders",
+          "when": "view == codeLLMProvider.providersView",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "codeLLMProvider.editProvider",
+          "when": "view == codeLLMProvider.providersView && viewItem == provider",
+          "group": "edit"
+        },
+        {
+          "command": "codeLLMProvider.testProvider",
+          "when": "view == codeLLMProvider.providersView && viewItem == provider",
+          "group": "edit"
+        },
+        {
+          "command": "codeLLMProvider.deleteProvider",
+          "when": "view == codeLLMProvider.providersView && viewItem == provider",
+          "group": "edit"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code LLM Provider",
+      "properties": {
+        "codeLLMProvider.providers": {
+          "type": "array",
+          "default": [],
+          "description": "Configured LLM providers",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Unique provider identifier"
+              },
+              "name": {
+                "type": "string",
+                "description": "Provider display name"
+              },
+              "baseUrl": {
+                "type": "string",
+                "description": "API base URL"
+              },
+              "isActive": {
+                "type": "boolean",
+                "description": "Whether provider is active"
+              },
+              "createdAt": {
+                "type": "number",
+                "description": "Timestamp of creation"
+              },
+              "models": {
+                "type": "array",
+                "description": "Available models for this provider",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "Model identifier"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "Model display name"
+                    },
+                    "contextLength": {
+                      "type": "number",
+                      "description": "Maximum context length"
+                    },
+                    "maxOutputLength": {
+                      "type": "number",
+                      "description": "Maximum output length"
+                    },
+                    "capabilities": {
+                      "type": "object",
+                      "properties": {
+                        "streaming": {
+                          "type": "boolean"
+                        },
+                        "functionCalling": {
+                          "type": "boolean"
+                        },
+                        "vision": {
+                          "type": "boolean"
+                        }
+                      }
+                    },
+                    "isManualEntry": {
+                      "type": "boolean",
+                      "description": "Whether model was manually entered"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "package": "node esbuild.js --production",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "esbuild": "^0.20.0",
+    "eslint": "^8.57.0",
+    "typescript": "^5.4.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/code-llm-provider.git"
+  }
+}
